@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<title>Thập Điện: Xác Cũ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a0612">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<style>
+@font-face{font-family:Dela;src:url(dela.woff2) format("woff2")}
+:root{--sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom)}
+html,body{margin:0;height:100%;background:#0a0612;overflow:hidden;overscroll-behavior:none;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{position:fixed;inset:0}
+canvas{position:absolute;display:block;image-rendering:pixelated}
+#ui{image-rendering:auto}#lit{display:none}#lit.on{display:block}
+#turn{display:none;position:absolute;inset:0;place-content:center;text-align:center;color:#d9a441;font:22px Dela,sans-serif;padding:20px}
+.portrait canvas,.portrait #load{visibility:hidden}
+#load{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;background:#0a0612;color:#d9a441;font:34px Dela,sans-serif;word-spacing:.25em;opacity:0;pointer-events:none;transition:opacity .25s}
+#load.on{opacity:1;transition:none}
+#load b{font-weight:400}#load span{font-size:14px;color:#e2d8bf;min-height:1.4em}
+#load p{margin:0;width:min(46vw,340px);height:12px;padding:3px;background:#0a0509;border:2px solid #b8863a;box-shadow:0 0 0 2px #0a0509;overflow:hidden}
+#load i{display:block;height:100%;transform:scaleX(0);transform-origin:0;transition:transform .2s linear;background:#e8742e;box-shadow:inset 0 3px #ffb060,inset 0 -3px #a8401a}
+.portrait #turn{display:grid}
+</style>
+<body>
+<canvas id="world"></canvas><canvas id="lit"></canvas><canvas id="ui"></canvas>
+<div id="load" class="on" role="status"><b>THẬP ĐIỆN</b><p><i></i></p><span></span></div>
+<div id="turn">Xoay ngang máy để chơi<br><small>Turn your phone sideways</small></div>
+<script type="module" src="game.js"></script>
