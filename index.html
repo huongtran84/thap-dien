@@ -27,9 +27,18 @@ canvas{position:absolute;display:block;image-rendering:pixelated}
 #load p{margin:0;width:min(46vw,340px);height:12px;padding:3px;background:#0a0509;border:2px solid #b8863a;box-shadow:0 0 0 2px #0a0509;overflow:hidden}
 #load i{display:block;height:100%;transform:scaleX(0);transform-origin:0;transition:transform .2s linear;background:#e8742e;box-shadow:inset 0 3px #ffb060,inset 0 -3px #a8401a}
 .portrait #turn{display:grid}
+#code{box-sizing:border-box;width:min(92vw,490px);max-height:100%;overflow:auto;padding:18px 22px;background:#160c14;color:#e2d8bf;border:3px solid #7e6032;outline:2px solid #0a0509;font:16px/1.4 var(--game-font);word-spacing:.2em;text-align:center;touch-action:auto}
+#code::backdrop{background:rgba(8,4,10,.8)}
+#code h2{margin:0;font-size:20px;font-weight:400;color:#f6cf6a}#code p{margin:6px 0 10px;font-size:14px}
+#code input{box-sizing:border-box;width:100%;padding:10px;background:#0a0509;color:#fff2c0;border:2px solid #7e6032;font:16px ui-monospace,Menlo,monospace;text-align:center;-webkit-user-select:text;user-select:text}
+#code [role=status]{min-height:1.4em;margin:8px 0;font-size:14px;color:#ffb08a}
+#code button{min-height:44px;padding:0 20px;margin:0 4px;background:#180d16;color:inherit;border:2px solid #7e6032;font:inherit;cursor:pointer}
+#code [type=submit]{background:#6a1c22;color:#fff2c0;border-color:#e0a040}
+#code :focus-visible{outline:2px solid #ffd98a}
 </style>
 <body>
 <canvas id="world"></canvas><canvas id="lit"></canvas><canvas id="ui"></canvas>
 <div id="load" class="on" role="status"><b>THẬP ĐIỆN</b><p><i></i></p><span></span></div>
 <div id="turn">Xoay ngang máy để chơi<br><small>Turn your phone sideways</small></div>
+<dialog id="code"><form><h2></h2><p></p><input name="code" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"><div role="status"></div><button type="submit"></button><button type="button"></button></form></dialog>
 <script type="module" src="game.js"></script>
